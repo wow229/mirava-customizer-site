@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#241612" />
+    <title>Mirava Wardrobe</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2317182e'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia' font-size='38' fill='white'%3EM%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="game.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="scene" id="scene" aria-label="Avatar preview scene">
+        <div class="scene-art photo-mode">
+          <img class="scene-photo" src="assets/mirava-scene.png" alt="Mirava avatar wearing the green patterned outfit" />
+          <div class="outfit-tint" aria-hidden="true"></div>
+          <div class="print-overlay" aria-hidden="true"></div>
+          <button class="breast-hit left" type="button" aria-label="Play left-side jiggle"></button>
+          <button class="breast-hit right" type="button" aria-label="Play right-side jiggle"></button>
+          <div class="sun-glow"></div>
+          <div class="scene-leaf leaf-one"></div>
+          <div class="scene-leaf leaf-two"></div>
+          <svg class="model" id="model" viewBox="0 0 440 680" role="img" aria-label="Game avatar wearing a green halter top">
+            <defs>
+              <linearGradient id="skinGradient" x1=".08" y1=".06" x2=".92" y2=".88">
+                <stop id="skinLight" offset="0" stop-color="#f1c397"/>
+                <stop id="skinBase" offset=".46" stop-color="#c9825f"/>
+                <stop id="skinShade" offset="1" stop-color="#744538"/>
+              </linearGradient>
+              <radialGradient id="skinHighlight" cx="34%" cy="17%" r="82%">
+                <stop offset="0" stop-color="#fff0cc" stop-opacity=".85"/>
+                <stop offset=".34" stop-color="#f3bd92" stop-opacity=".24"/>
+                <stop offset=".72" stop-color="#8f513e" stop-opacity=".08"/>
+                <stop offset="1" stop-color="#321c1a" stop-opacity=".42"/>
+              </radialGradient>
+              <radialGradient id="skinBounce" cx="49%" cy="58%" r="58%">
+                <stop offset="0" stop-color="#ffe2b9" stop-opacity=".58"/>
+                <stop offset=".5" stop-color="#e5a477" stop-opacity=".17"/>
+                <stop offset=".82" stop-color="#774536" stop-opacity=".12"/>
+                <stop offset="1" stop-color="#3f2520" stop-opacity=".38"/>
+              </radialGradient>
+              <linearGradient id="fabricGradient" x1="0" y1="0" x2="1" y2="1">
+                <stop id="fabricLight" offset="0" stop-color="#20a96a"/>
+                <stop id="fabricDark" offset="1" stop-color="#075438"/>
+              </linearGradient>
+              <radialGradient id="fabricShine" cx="33%" cy="18%" r="90%">
+                <stop offset="0" stop-color="#a8ffd2" stop-opacity=".32"/>
+                <stop offset=".48" stop-color="#22a96d" stop-opacity=".08"/>
+                <stop offset="1" stop-color="#001d15" stop-opacity=".36"/>
+              </radialGradient>
+              <linearGradient id="metalGradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff0b7"/>
+                <stop offset=".35" stop-color="#a77734"/>
+                <stop offset=".6" stop-color="#ffe3a1"/>
+                <stop offset="1" stop-color="#75502c"/>
+              </linearGradient>
+              <radialGradient id="dropGradient" cx="30%" cy="25%" r="75%">
+                <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
+                <stop offset=".32" stop-color="#fff6e7" stop-opacity=".65"/>
+                <stop offset="1" stop-color="#b7e6e8" stop-opacity=".16"/>
+              </radialGradient>
+              <pattern id="fabricPattern" width="38" height="38" patternUnits="userSpaceOnUse">
+                <path d="M19 5c3 3 4 5 4 7a4 4 0 0 1-8 0c0-2 1-4 4-7Zm0 21c3 3 4 5 4 7a4 4 0 0 1-8 0c0-2 1-4 4-7ZM8 16c3 3 4 5 4 7a4 4 0 0 1-8 0c0-2 1-4 4-7Zm22 0c3 3 4 5 4 7a4 4 0 0 1-8 0c0-2 1-4 4-7Z" fill="none" stroke="#c6f4d0" stroke-opacity=".18" stroke-width="1.2"/>
+                <path d="M0 0h38M0 19h38M0 38h38M0 0v38M19 0v38M38 0v38" stroke="#021f1a" stroke-opacity=".08" stroke-width=".7"/>
+              </pattern>
+              <filter id="skinSoft" x="-15%" y="-10%" width="130%" height="125%">
+                <feGaussianBlur stdDeviation="9"/>
+              </filter>
+              <filter id="skinTexture" x="-8%" y="-8%" width="116%" height="116%">
+                <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="17" result="grain"/>
+                <feColorMatrix in="grain" type="saturate" values="0" result="mono"/>
+                <feComponentTransfer in="mono" result="softGrain">
+                  <feFuncA type="table" tableValues="0 .2"/>
+                </feComponentTransfer>
+                <feBlend in="SourceGraphic" in2="softGrain" mode="soft-light"/>
+              </filter>
+              <filter id="modelShadow" x="-20%" y="-20%" width="140%" height="150%">
+                <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#12211d" flood-opacity=".3"/>
+              </filter>
+            </defs>
+            <g filter="url(#modelShadow)">
+              <path id="torso" fill="url(#skinGradient)" filter="url(#skinTexture)" d="M143 39c16-19 41-29 77-29s61 10 77 29l31 44c13 18 31 34 40 59l46 144c7 22-4 45-26 52-21 7-40-4-49-23l-21-48 1 94c1 79 20 179 39 299H82c19-120 38-220 39-299l1-94-21 48c-9 19-28 30-49 23-22-7-33-30-26-52l46-144c9-25 27-41 40-59Z"/>
+              <path d="M143 39c16-19 41-29 77-29s61 10 77 29l31 44c13 18 31 34 40 59l46 144c7 22-4 45-26 52-21 7-40-4-49-23l-21-48 1 94c1 79 20 179 39 299H82c19-120 38-220 39-299l1-94-21 48c-9 19-28 30-49 23-22-7-33-30-26-52l46-144c9-25 27-41 40-59Z" fill="url(#skinHighlight)"/>
+              <path d="M143 39c16-19 41-29 77-29s61 10 77 29l31 44c13 18 31 34 40 59l46 144c7 22-4 45-26 52-21 7-40-4-49-23l-21-48 1 94c1 79 20 179 39 299H82c19-120 38-220 39-299l1-94-21 48c-9 19-28 30-49 23-22-7-33-30-26-52l46-144c9-25 27-41 40-59Z" fill="url(#skinBounce)"/>
+              <path d="M132 88c-13 51-25 99-37 146m212-146c13 51 25 99 37 146M151 428c-3 81-24 173-38 233m176-233c3 81 24 173 38 233" fill="none" stroke="#ffe2b7" stroke-opacity=".42" stroke-width="16" stroke-linecap="round" filter="url(#skinSoft)"/>
+              <path d="M108 96c28-5 48 12 75 18m58 0c27-6 47-23 75-18" fill="none" stroke="#7c4938" stroke-opacity=".42" stroke-width="4" stroke-linecap="round"/>
+              <path d="M111 91c29-4 47 10 71 15m76 0c24-5 42-19 71-15" fill="none" stroke="#ffe3bd" stroke-opacity=".62" stroke-width="3" stroke-linecap="round"/>
+              <path d="M205 166c10 17 10 30 2 47m26-47c-10 17-10 30-2 47" fill="none" stroke="#824b3d" stroke-opacity=".42" stroke-width="6" stroke-linecap="round"/>
+              <path d="M47 292c-9 24-4 43 11 54m335-54c9 24 4 43-11 54" fill="none" stroke="#693b30" stroke-opacity=".26" stroke-width="8" stroke-linecap="round" filter="url(#skinSoft)"/>
+              <path d="M210 464c7-5 13-5 20 0" fill="none" stroke="#774337" stroke-opacity=".48" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="220" cy="467" rx="4" ry="8" fill="#834d3a" fill-opacity=".38"/>
+              <g id="garment">
+              <path d="M74 147c38-14 76-29 111-47l35 78 35-78c35 18 73 33 111 47l45 181c-45 29-105 46-191 46S119 357 29 328l45-181Z" fill="url(#fabricGradient)"/>
+              <path d="M74 147c38-14 76-29 111-47l35 78 35-78c35 18 73 33 111 47l45 181c-45 29-105 46-191 46S119 357 29 328l45-181Z" fill="url(#fabricPattern)"/>
+              <path d="M74 147c38-14 76-29 111-47l35 78 35-78c35 18 73 33 111 47l45 181c-45 29-105 46-191 46S119 357 29 328l45-181Z" fill="url(#fabricShine)"/>
+              <path d="M73 147c36-12 78-30 112-47l35 78 35-78c34 17 76 35 112 47M29 328c48 29 108 46 191 46s143-17 191-46" fill="none" stroke="#06462f" stroke-opacity=".72" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M73 147c36-12 78-30 112-47l35 78 35-78c34 17 76 35 112 47M29 328c48 29 108 46 191 46s143-17 191-46" fill="none" stroke="#34c982" stroke-opacity=".88" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="m185 101 35 77 35-77M73 147l100 62m194-62-100 62" fill="none" stroke="#91edb6" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>
+              <path d="M40 321c42 25 99 40 180 40s138-15 180-40" fill="none" stroke="#d1ffd7" stroke-opacity=".22" stroke-width="2"/>
+              <path d="M95 164c-12 52-19 103-24 150m274-150c12 52 19 103 24 150" fill="none" stroke="#b8ffd6" stroke-opacity=".18" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <path d="M112 399c31 18 68 27 108 27s77-9 108-27" fill="none" stroke="#794b39" stroke-opacity=".3" stroke-width="7" stroke-linecap="round" filter="url(#skinSoft)"/>
+              <path d="M122 413c27 12 60 18 98 18s71-6 98-18" fill="none" stroke="#ffdbb2" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/>
+              <path d="M128 472c21 10 42 14 64 12m56 0c22 2 43-2 64-12" fill="none" stroke="#9a5d45" stroke-opacity=".22" stroke-width="4" stroke-linecap="round"/>
+              <path d="M206 361c-13 17-14 30 0 43 10 9 18 9 28 0 14-13 13-26 0-43Z" fill="#3d3022"/>
+              <ellipse cx="220" cy="382" rx="19" ry="24" fill="none" stroke="url(#metalGradient)" stroke-width="6"/>
+              <ellipse cx="220" cy="382" rx="13" ry="18" fill="none" stroke="#f8e2a8" stroke-opacity=".7" stroke-width="1.5"/>
+              <path id="wetOverlay" d="M129 79c-21 90-31 174-20 265m202-249c20 91 28 166 18 249M218 207c-12 57-16 104-6 157" fill="none" stroke="#fff" stroke-opacity=".29" stroke-width="11" stroke-linecap="round"/>
+              <g id="droplets" fill="url(#dropGradient)" stroke="#fff" stroke-opacity=".45" stroke-width="1.4">
+                <ellipse cx="115" cy="158" rx="4" ry="9"/><ellipse cx="330" cy="198" rx="4" ry="9"/>
+                <ellipse cx="168" cy="278" rx="3" ry="7"/><ellipse cx="288" cy="327" rx="3" ry="8"/>
+                <ellipse cx="90" cy="335" rx="3" ry="7"/><ellipse cx="354" cy="286" rx="3" ry="7"/>
+                <circle cx="140" cy="209" r="3"/><circle cx="306" cy="142" r="3"/><circle cx="257" cy="369" r="3"/>
+              </g>
+            </g>
+          </svg>
+          <div class="scene-vignette"></div>
+        </div>
+
+        <header class="game-header">
+          <a href="#" class="game-logo" aria-label="Mirava home">
+            <span class="logo-orb">●</span><span>MIRAVA</span>
+          </a>
+          <div class="currency">
+            <div><strong id="boinks">382</strong><small>BOINKS</small></div>
+            <div><strong id="jiggles">1,529</strong><small>JIGGLES</small></div>
+          </div>
+        </header>
+
+        <div class="scene-controls" aria-label="Scene controls">
+          <button class="round-control" id="settingsButton" aria-label="Settings" title="Settings">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+          </button>
+          <button class="round-control" id="upButton" aria-label="Move view up" title="Move view up">
+            <svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+          </button>
+          <button class="round-control" id="zoomButton" aria-label="Toggle zoom" title="Toggle zoom">
+            <svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M3 8l7 7m11-7-7 7"/></svg>
+          </button>
+          <button class="round-control" id="cameraButton" aria-label="Save avatar image" title="Save avatar image">
+            <svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10H2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
+          </button>
+          <button class="round-control" id="soundButton" aria-label="Toggle sound" title="Toggle sound">
+            <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m17 9 5 6m0-6-5 6"/></svg>
+          </button>
+        </div>
+
+        <section class="wardrobe" id="wardrobe" aria-label="Wardrobe customizer">
+          <div class="wardrobe-heading">
+            <h1>Wardrobe</h1>
+            <button class="collapse-button" id="collapseButton" aria-label="Collapse wardrobe" title="Collapse wardrobe">
+              <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+          <div class="wardrobe-content" id="wardrobeContent">
+            <div class="category-tabs" role="tablist" aria-label="Wardrobe category">
+              <button class="category active" role="tab" aria-selected="true" data-category="spicy">Spicy 🔥</button>
+              <button class="category" role="tab" aria-selected="false" data-category="outfit">Outfit</button>
+              <button class="category" role="tab" aria-selected="false" data-category="body">Body</button>
+              <button class="category" role="tab" aria-selected="false" data-category="scene">Scene</button>
+              <button class="category" role="tab" aria-selected="false" data-category="effects">Effects</button>
+            </div>
+            <div class="wardrobe-scroll" id="wardrobeScroll">
+              <h2 id="sectionTitle">TOP</h2>
+              <div class="outfit-grid" id="outfitGrid"></div>
+              <div class="toggle-list">
+                <label class="toggle-row">
+                  <span><strong>Wet look</strong><small>Fresh out of the pool, drops slide down</small></span>
+                  <input type="checkbox" id="wetToggle" checked /><span class="switch"></span>
+                </label>
+                <label class="toggle-row">
+                  <span><strong>Oil glow</strong><small>Glossy sun-kissed finish</small></span>
+                  <input type="checkbox" id="glowToggle" checked /><span class="switch"></span>
+                </label>
+              </div>
+              <h2 class="prints-heading">SPICY PRINTS</h2>
+              <div class="print-options" id="printOptions"></div>
+              <h2 class="prints-heading">CUSTOM COLORS</h2>
+              <div class="color-controls" aria-label="Custom fabric colors">
+                <label class="color-control"><span>Light</span><input type="color" id="fabricLightPicker" value="#20b56f" aria-label="Light fabric color" /></label>
+                <label class="color-control"><span>Shade</span><input type="color" id="fabricDarkPicker" value="#075238" aria-label="Dark fabric color" /></label>
+              </div>
+            </div>
+          </div>
+        </section>
+        <nav class="bottom-nav" aria-label="Main navigation">
+          <button id="homeButton" aria-label="Home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3V10Z"/></svg></button>
+          <button class="nav-add" id="addButton" aria-label="Add a look"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button id="looksButton" aria-label="Saved looks"><span class="look-count">4</span></button>
+        </nav>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="game.js"></script>
+  </body>
+</html>
